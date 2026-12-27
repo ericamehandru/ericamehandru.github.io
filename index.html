@@ -7,7 +7,7 @@
 dialog{background:#192c50;color:white;width:min(540px,94%);border:0;padding:30px}dialog::backdrop{background:#111a31b0}input{width:100%;accent-color:#ffd1ae;margin:20px 0}dialog button{background:#faf7ef;color:#192c50;margin:0}dialog button:hover{background:#ffd1ae}output{display:block;color:#ffd1ae;font:30px Georgia}
 @media(max-width:900px){#cards{grid-template-columns:1fr 1fr}.hero{gap:4%}.hero p{font-size:16px}.stats{gap:20px}.stats small{letter-spacing:.6px}}
 @media(max-width:720px){.hero,#skills,#experience,.stats,#cards{grid-template-columns:1fr;gap:32px}section,.hero{padding:42px 0}.hero svg{max-width:460px;margin:auto}nav{gap:15px;font-size:13px}header{padding:20px 0;gap:16px}.stats div{display:grid;grid-template-columns:100px 1fr;column-gap:16px;font-size:14px}.stats b{grid-area:1/1/3/2;font-size:36px;align-self:center;letter-spacing:-1px}.stats b:before{width:90px;height:44px;margin:0 -6px}.stats small{grid-column:2}.intro p{max-width:none}footer{align-items:start;flex-direction:column}summary{font-size:23px}h1{font-size:clamp(42px,11.5vw,68px)}}
-</style>
+.lead{max-width:730px;margin:20px auto 0}.others{text-align:left;margin-top:48px;border-top:1px solid #b4bbc4}#more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:32px;padding-bottom:34px}dialog{max-height:90vh;overflow:auto}dialog output{font-size:25px}#detail{white-space:pre-line}#cards small{letter-spacing:1px}#cards h3{font-size:clamp(25px,2.3vw,32px)}</style>
 <header><strong>Erica Mehandru</strong><nav><a href="#work">Projects</a><a href="#skills">AI skills</a><a href="#experience">Experience</a><a href="#contact">Contact ↗</a></nav></header>
 <main><section class="grid hero"><div><small>Chicago, IL &nbsp; / &nbsp; Financial data products</small><h1>Making market<br>data <em>reliable.</em></h1><p>My work spans data quality, index operations, and product management. At CRSP, I led 8 analysts responsible for 5 trading-critical index data launches each day.</p><p>I translated client needs into product requirements and worked with engineers to catch data errors before publication.</p><a class=btn href="#work">Explore my projects ↓</a></div>
 <svg viewBox="0 0 500 470" role="img" aria-label="Illustration of Chicago’s skyline reflected in Lake Michigan"><defs><pattern id="lines" width="8" height="8" patternUnits="userSpaceOnUse"><path stroke="#e3dded" stroke-width="2" d="M2 0v8"/></pattern><pattern id="windows" width="10" height="12" patternUnits="userSpaceOnUse"><path stroke="#f8eada" stroke-width="4" d="M4 3v6"/></pattern></defs>
@@ -21,7 +21,8 @@ dialog{background:#192c50;color:white;width:min(540px,94%);border:0;padding:30px
 <div><small>Data quality at scale</small><b>15,000</b>securities reviewed daily across market, reference, and corporate action data.</div>
 <div><small>Product management</small><b>100+</b>equity index launches supported, from requirements to production sign-off.</div>
 <div><small>AI workflow automation</small><b>~75%</b>fewer securities needed manual review during quarterly rebalances after I redesigned the research process.</div></section>
-<section id=work><small>01 — Selected projects</small><h2>Decisions behind <em>the data</em></h2><p>Adjust the inputs and see how each decision plays out with simulated data.</p><div class=grid id=cards></div></section>
+<section id=work><small>01 — Selected projects</small><h2>Data operations at <em>market close</em></h2><p class="lead">At CRSP, I led a team of 8 analysts responsible for 5 trading-critical launches each day. These simulations show how I’d handle a price discrepancy, a late file, and a shift change while a trading team waits for answers.</p><div class=grid id=cards></div>
+<details class=others><summary>More projects in financial data and product management</summary><div class=grid id=more></div></details></section>
 <section id="skills"><div class="intro"><small>02 — Workflow automation</small><h2>AI skills <em>library</em></h2>
 <p>These reusable prompts show how I structure research, check evidence, and decide what needs human review. Try them with public or simulated data.</p></div><div>
 <details><summary><small>01</small><span>Constituent research</span></summary><div class="body"><b>Which securities need a closer look before a rebalance?</b><p class="prompt">Compare each candidate with the supplied eligibility rules as of the review date. Return a table with security ID, rule, source excerpt, date, and proposed classification. Mark missing or conflicting evidence for analyst review. Never infer a missing field.</p><p><b>Review step</b> · Check every exception and sample the proposed passes against the original filings before approving the list.</p><button type="button" class="copy">Copy prompt</button></div></details>
@@ -35,7 +36,7 @@ dialog{background:#192c50;color:white;width:min(540px,94%);border:0;padding:30px
 <div class="education"><small>Education</small><span><b>MBA</b> · University of Chicago Booth School of Business</span><span><b>BS, Electrical Engineering</b> · Purdue University</span></div></section>
 </main>
 <footer id=contact><strong>Let’s <em>connect.</em></strong><a href="mailto:erica.lute@gmail.com">erica.lute@gmail.com</a><a href="https://www.linkedin.com/in/ericamehandru/">LinkedIn ↗</a><a href="https://github.com/ericamehandru">Find me on GitHub ↗</a></footer>
-<dialog><form method=dialog class=row><small>Interactive model</small><button>Close ×</button></form><h3 id=title></h3><p id=problem></p><label for=control id=caption></label><input id=control type=range><output id=result for=control></output><p id=detail></p></dialog>
+<dialog aria-labelledby="title"><form method=dialog class=row><small>Interactive model</small><button>Close ×</button></form><h3 id=title></h3><p id=problem></p><label for=control id=caption></label><input id=control type=range><output id=result for=control></output><p id=detail></p></dialog>
 <script>
 document.querySelectorAll('.copy').forEach(button=>button.onclick=async()=>{
  const prompt=button.parentElement.querySelector('.prompt');
@@ -60,5 +61,35 @@ const covers=[
 '<path stroke="#fffaf0" stroke-width="2" d="M50 94h260M180 20v148"/><circle cx="98" cy="129" r="16"/><circle cx="151" cy="70" r="27"/><circle cx="222" cy="120" r="21"/><circle cx="262" cy="53" r="32" fill="#eb9166" stroke="none"/>',
 '<path d="M34 95h292" stroke-dasharray="6 7"/><path fill="none" stroke-width="5" d="M34 120h40v-18h30v21h43V83h34V60h38v21h37V46h60"/><circle cx="316" cy="46" r="9" fill="#fffaf0"/>'
 ];
-projects.forEach(([name,p,l,min,max,v,calc],i)=>{const a=document.createElement('article');a.innerHTML='<svg aria-hidden="true" viewBox="0 0 360 190" style="background:'+['#ded9f0','#f6d3b7','#b5d6d1','#c2d2e7','#e5deef','#f4c8ae'][i]+'" fill="#192c50" stroke="#192c50">'+covers[i]+'</svg><small>0'+(i+1)+'</small><h3>'+name+'</h3><p>'+p+'</p><button>Try scenario ↗</button>';q('#cards').append(a);a.querySelector('button').onclick=()=>{q('#title').textContent=name;q('#problem').textContent=p;Object.assign(r,{min,max,value:v});r.oninput=()=>{q('#caption').textContent=l+' · '+r.value;[q('output').textContent,q('#detail').textContent]=calc(+r.value)};r.oninput();d.showModal()}})
+const featured=[
+['Price exceptions','I compare vendor prices with a reference source and test which discrepancies a tolerance rule would miss. Analysts can see exactly what needs investigation before release.',...projects[0].slice(2)],
+['Vendor escalation','I work backward from the publication deadline to decide when to escalate a missing file, start backup checks, and warn trading users of a likely delay.',...projects[1].slice(2)],
+['AI-assisted handoff','I use a reusable prompt to turn incident logs into a shift handoff. Compare a sample draft with the evidence and decide what a human must verify before sending.','Minutes since 15:45 CT',0,15,5,x=>{
+ const time=x===15?'16:00':'15:'+String(45+x).padStart(2,'0');
+ const state=x<3?'Awaiting vendor response.':x<11?'Backup validation in progress.':'Backup checks passed. Release approval pending.';
+ return [time+' CT · '+(15-x)+' min to cutoff','Incident log\n15:45 · Closing file missing. Vendor contacted.'+(x>=3?'\n15:48 · Backup received. Checks started.':'')+(x>=11?'\n15:56 · Backup checks passed.':'')+'\n\nSample handoff · '+state+' Equity Trading and Risk are waiting for closing prices. Vendor ETA unknown.\n\nOwner · '+(x<3?'Vendor liaison to confirm delivery time.':x<11?'Data analyst to reconcile identifiers, row counts, and prices.':'Incident lead to review evidence and authorize release.')+'\n\nBefore sending · Confirm affected users and release status. Do not report recovery until delivery is verified.']
+}]
+];
+const questions=[
+'Compare 6 quotes against reference prices. One vendor reports $112 against $102. Flag deviations above the chosen tolerance. Check the timestamp, currency, and corporate actions before accepting a price.',
+'The vendor has been contacted. Validating a backup takes 8 minutes and publication takes 4. How much time is left for a safe release?',
+'Move through a simulated incident with a 16:00 CT deadline. This example uses scripted drafts. The AI skills library includes the prompt for real handoffs.'
+];
+const handoff='<path d="M80 52h200M80 96h200M80 140h200" stroke-width="3"/><circle cx="112" cy="52" r="14"/><circle cx="185" cy="96" r="14" fill="#faf7ef" stroke-width="3"/><circle cx="249" cy="140" r="14"/>';
+function showCard([name,p,l,min,max,v,calc],i,main){
+ const a=document.createElement('article');
+ const art=main&&i===2?handoff:covers[i];
+ const tag=main?['Quality control','Service levels','Team support'][i]:'Project';
+ const id=main?['price-exceptions','vendor-escalation','shift-handoff'][i]:'model-'+i;
+ a.id=id;
+ a.innerHTML='<svg aria-hidden="true" viewBox="0 0 360 190" style="background:'+['#ded9f0','#f6d3b7','#b5d6d1','#c2d2e7','#e5deef','#f4c8ae'][i]+'" fill="#192c50" stroke="#192c50">'+art+'</svg><small>'+tag+'</small><h3>'+name+'</h3><p>'+p+'</p><button aria-label="Try '+name+'">Try scenario ↗</button>';
+ q(main?'#cards':'#more').append(a);
+ a.querySelector('button').onclick=()=>{
+ q('#title').textContent=name;q('#problem').textContent=main?questions[i]:p;
+ Object.assign(r,{min,max,value:v});
+ r.oninput=()=>{q('#caption').textContent=l+' · '+r.value;[q('output').textContent,q('#detail').textContent]=calc(+r.value)};
+ r.oninput();d.showModal();d.scrollTop=0
+ }}
+featured.forEach((item,i)=>showCard(item,i,true));
+projects.slice(2).forEach((item,i)=>showCard(item,i+2,false));
 </script></html>
